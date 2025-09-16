@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダーツの旅</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>海賊版ダーツの旅 <small style="font-weight:500;color:var(--muted)">（MVP）</small></h1>
+        <small>ワンタップで行き先をランダム決定 → 概要＆地図リンクを表示</small>
+      </div>
+      <div class="toolbar card">
+        <button id="throwBtn" aria-label="ダーツを投げる">🎯 ダーツを投げる</button>
+        <button id="saveBtn" disabled aria-label="旅メモに保存">⭐ 旅メモに保存</button>
+        <button id="clearBtn" aria-label="すべて削除">🧹 保存を全削除</button>
+      </div>
+    </header>
+
+    <section id="resultCard" class="card" style="margin-top:16px; display:none" aria-live="polite">
+      <div class="result grid">
+        <div>
+          <h2 id="placeName">—</h2>
+          <div class="meta" id="placeMeta">—</div>
+          <p class="desc" id="placeDesc">ダーツを投げて、行き先を決めよう！</p>
+          <div class="actions">
+            <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer">🗺️ Googleマップで開く</a>
+            <button id="rerollBtn">↻ もう一回</button>
+          </div>
+          <p class="hint">※ 距離・所要時間・費用はMVPでは表示しません（外部リンクで確認）。</p>
+        </div>
+        <div>
+          <div class="map" id="mapBox">プレビュー（静的）<br><small>実装簡略化のため静的表示</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="saved">
+      <h3>⭐ 保存した旅メモ</h3>
+      <div id="savedList" class="list"></div>
+      <div id="emptyState" class="empty">まだ保存はありません。気に入った場所を「旅メモに保存」できます。</div>
+    </section>
+
+    <section id="filters">
+      <label>
+        都道府県:
+        <select id="filterPref">
+          <option value="">指定なし</option>
+          <option value="静岡県">静岡県</option>
+          <option value="神奈川県">神奈川県</option>
+          <option value="千葉県">千葉県
+          </option>
+          <option value="東京都">東京</option>
+          <option value="沖縄県">沖縄県</option>
+          <option value="北海道">北海道</option>
+          </select>
+      </label>
+      <label>
+        カテゴリ:
+        <select  id="filterCat">
+          <option value="">指定なし</option>
+          <option value="海">海</option>
+          <option value="歴史">歴史</option>
+          <option value="山">山</option>
+          <option value="温泉">温泉</option>
+          
+        </select>
+      </label>
+      <label>
+        距離:
+        <select  id="filterDist">
+          <option value="">指定なし</option>
+          <option value="10">~10</option>
+          <option value="50">~50</option>
+          <option value="100">~100</option>
+          <option value="150">~150</option>
+        </select>
+       </label>
+   <div style="margin-top:.5rem">
+    <button id="useGeoBtn">
+      現在地を基準にする
+    </button>
+    <button id="useHorinoutiBtn">
+      京王堀之内駅を基準にする
+    </button>
+    <span id="originLabel">
+      基準未設定
+    </span>
+   </div>
+   <label style="display:block;margin-top:.5rem">
+    <input type="checkbox" id="excludeVisited"> 訪問済みを除外
+  </label>
+    </section>
+  </div>
+
+<script src="js.main.js"></script>
+  
+</body>
+</html>
